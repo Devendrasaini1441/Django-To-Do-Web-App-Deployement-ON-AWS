@@ -5,4 +5,44 @@ __pycache__/
 
 # VS Code
 *.vscode
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+
+# Virtual environment
+env/
+venv/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.pid
+*.seed
+*.bak
+*.swp
+*.swo
+docker-compose.override.yml
+
+# Environment files
+*.env
+.env.*
+
+# System
+.DS_Store
+Thumbs.db
 
