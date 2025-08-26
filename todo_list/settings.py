@@ -25,7 +25,7 @@ SECRET_KEY = 'f37&ll8b(c^#t5@@1h0^$1dh-79@+)dcak81d#7yb34c)ix2f_'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['13.127.171.0', 'localhost', '127.0.0.1', '*']
 
 
 # Application definition
@@ -78,11 +78,11 @@ WSGI_APPLICATION = 'todo_list.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'django_todo_list',
-        'USER': 'root',
-        'PASSWORD': 'password',
-        'HOST': 'db',
-        'PORT': 3306,
+        'NAME': os.environ.get('MYSQL_DATABASE', 'django_todo_list'),
+        'USER': os.environ.get('MYSQL_USER', 'todo_user'),
+        'PASSWORD': os.environ.get('MYSQL_PASSWORD', 'supersecretpw'),
+        'HOST': 'db',   # this must match service name in docker-compose.yml
+        'PORT': '3306',
     }
 }
 
